@@ -2291,6 +2291,109 @@
 
     /* Placement uses the shared mobile bottom bar. */
 
+    /* Split hero: photo sits beside the copy, never behind it. */
+    .placement-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+      align-items: center;
+      min-height: 0;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .placement-hero__copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      text-align: left;
+      padding: 2rem 5% 2.25rem 7%;
+    }
+    .placement-hero__copy h1 {
+      max-width: 16ch;
+      color: var(--ink);
+    }
+    .placement-hero__copy > p {
+      max-width: 38rem;
+      color: var(--muted);
+    }
+    .placement-hero .hero-outcome-bullets {
+      color: var(--ink);
+      width: 100%;
+      max-width: 38rem;
+    }
+    .placement-hero .hero-outcome-desc { color: var(--muted); }
+    .placement-hero .hero-actions {
+      justify-content: flex-start;
+      align-items: center;
+      text-align: left;
+      width: auto;
+    }
+    .placement-hero .hero-trust-line { color: var(--muted); }
+    .placement-hero .hero-trust-line span + span::before { color: rgba(0, 0, 0, 0.28); }
+    .placement-hero .hero-overview-link {
+      display: inline-block;
+      margin-top: 1.15rem;
+      color: #5c564e;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .placement-hero .hero-overview-link:hover { color: var(--ink); }
+    .placement-hero__photo {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      align-self: stretch;
+      padding: 1.75rem 7% 1.75rem 1.25rem;
+      background:
+        radial-gradient(circle at 50% 42%, #fff 0%, #f3eadf 58%, #efe7da 100%);
+    }
+    .placement-hero__photo img {
+      width: auto;
+      max-width: min(100%, 420px);
+      height: auto;
+      max-height: min(54vh, 480px);
+      object-fit: contain;
+      border-radius: 22px;
+      background: #fff;
+      box-shadow: 0 22px 50px rgba(42, 36, 28, 0.14);
+    }
+    .placement-hero__caption {
+      margin: 0;
+      color: #3f3a34;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      text-align: center;
+    }
+    .placement-hero__caption a {
+      color: inherit;
+      font-weight: 700;
+    }
+    @media (max-width: 900px) {
+      .placement-hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding-top: 4.25rem;
+      }
+      .placement-hero__photo {
+        order: -1;
+        padding: 1.25rem 1.25rem 0.5rem;
+      }
+      .placement-hero__photo img {
+        max-width: min(100%, 360px);
+        max-height: 42vh;
+      }
+      .placement-hero__copy {
+        padding: 1.5rem 6% 2.75rem;
+      }
+      .placement-hero .hero-actions {
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+
     /* Honor reduced motion */
     @media (prefers-reduced-motion: reduce) {
       .disclosure,
@@ -2330,31 +2433,32 @@
   </header>
 
   <main class="placement-page">
-    <section class="hero hero-cinematic hero-cinematic--pup" id="current-puppy">
-      <div class="hero-cinematic__media">
-        <img src="../pictures/PRP/Benji/benji.jpg" alt="Benji, a Toy Cavapoo currently in Find My Puppy Academy training" fetchpriority="high" decoding="async">
-      </div>
-      <div class="container">
-        <p class="caption" id="next-ppp">Currently in training</p>
-        <h1 class="display">Meet Benji.</h1>
-        <p>Toy Cavapoo · Find My Puppy · Born September 7, 2026 · <span class="pup-age-weeks" data-birthdate="2026-09-07"></span>. Benji is reserved and finishing Academy training for his family. Apply to become the next Find My Puppy client — we are also searching for the next Crowned K9s Puppy.</p>
+    <section class="placement-hero" id="current-puppy">
+      <div class="placement-hero__copy">
+        <p class="caption" id="next-ppp">Open for the next family</p>
+        <h1 class="display">A trained start. A calmer first week.</h1>
+        <p>Benji is officially home. Apply to become the next Find My Puppy family. We are also searching for the next Crowned K9s Puppy.</p>
+        <div class="hero-actions">
+          <a href="/contact" class="cta-button">Apply for Find My Puppy</a>
+          <a href="#paths" class="button button-secondary">See both pathways</a>
+        </div>
         <ul class="hero-outcome-bullets">
           <li><strong>Sleep through the night</strong><span class="hero-outcome-desc">Calm crate routine already in place.</span></li>
           <li><strong>Clear communication</strong><span class="hero-outcome-desc">Foundational obedience your pup actually understands.</span></li>
           <li><strong>Potty habits underway</strong><span class="hero-outcome-desc">Fewer accidents, less stress from day one.</span></li>
           <li><strong>Academy head start</strong><span class="hero-outcome-desc">Typically a 3&ndash;4 week Crowned K9s Academy stay before go-home.</span></li>
         </ul>
-        <div class="hero-actions">
-          <a href="/contact" class="cta-button">Apply for Find My Puppy</a>
-          <a href="#paths" class="button button-secondary">See both pathways</a>
-        </div>
         <p class="hero-trust-line">
           <span>Genetic testing every pup</span>
-          <span>19 pups officially placed</span>
+          <span>20 pups officially placed</span>
           <span>Lifetime trainer support</span>
         </p>
         <a href="/ppp-presentation" class="hero-overview-link">Watch overview</a>
       </div>
+      <figure class="placement-hero__photo">
+        <img src="../pictures/PRP/Benji/benji-home.jpg" alt="Benji the Toy Cavapoo, officially home through Find My Puppy" width="1200" height="1600" fetchpriority="high" decoding="async">
+        <figcaption class="placement-hero__caption"><a href="#success">Benji</a> · Toy Cavapoo · Officially home</figcaption>
+      </figure>
     </section>
 
     <!-- ═══════════════════════════════════════════════════════════
@@ -2392,7 +2496,7 @@
             <ul class="path-card-list">
               <li>Puppy is already in our care when announced.</li>
               <li>None are in our care right now. We are searching for the next puppy.</li>
-              <li>Nineteen pups are already home with their families.</li>
+              <li>Twenty pups are already home with their families.</li>
             </ul>
             <a href="#success" class="cta-button path-card-cta">See Success Stories</a>
           </article>
@@ -2827,10 +2931,20 @@
     <section class="success-section" id="success">
       <div class="container">
         <h2 class="title">They’re home.</h2>
-        <p class="section-subtext">Nineteen families. Use the arrows, the scrollbar, or your scroll wheel to meet them.</p>
+        <p class="section-subtext">Twenty families. Use the arrows, the scrollbar, or your scroll wheel to meet them.</p>
         <div class="filmstrip-wrap">
           <button class="filmstrip-btn filmstrip-btn--prev" type="button" aria-label="Previous placed pups">‹</button>
           <div class="filmstrip" data-filmstrip>
+          <!-- Benji (Toy Cavapoo, Find My Puppy) -->
+          <article class="card">
+            <img src="../pictures/PRP/Benji/benji-cover.jpg" alt="Benji the Toy Cavapoo, officially home through Find My Puppy placement" class="gallery-img lightbox-img" decoding="async" />
+            <h3>Benji</h3>
+            <p class="subtext">Toy Cavapoo · Find My Puppy · Born September 7, 2026 · Officially home December 9, 2026 · <span class="pup-age-weeks" data-birthdate="2026-09-07"></span></p>
+            <div class="pup-testimonial">
+              Officially home with his forever family through Find My Puppy. A smart, sensitive Toy Cavapoo placed with Academy training and the same training-first standard.
+            </div>
+          </article>
+
           <!-- Buddy (Toy Cavapoo, service dog prospect) -->
           <article class="card">
             <img src="../pictures/PRP/Buddy/buddy-cover.jpg" alt="Buddy, a Toy Cavapoo officially home through the Crowned K9s service dog prospect pathway" class="gallery-img lightbox-img" decoding="async" />
@@ -3084,11 +3198,11 @@
         <div class="cta-banner">
           <div>
             <h2>Ready to find your next dog?</h2>
-            <p class="cta-banner-lede">Premium Puppy Placement has two pathways. Benji is reserved and in training — apply for the next Find My Puppy family.</p>
+            <p class="cta-banner-lede">Premium Puppy Placement has two pathways. Benji is officially home — apply for the next Find My Puppy family.</p>
             <ul class="cta-banner-points">
               <li><strong>Find My Puppy</strong> &mdash; private sourcing for your family. Apply to become the next client.</li>
               <li><strong>Crowned K9s Puppy</strong> &mdash; we are searching for the next puppy to raise and place.</li>
-              <li>Nineteen pups are already home. Meet them in the <a href="#success">success stories</a>.</li>
+              <li>Twenty pups are already home. Meet them in the <a href="#success">success stories</a>.</li>
             </ul>
           </div>
           <div class="cta-actions">
