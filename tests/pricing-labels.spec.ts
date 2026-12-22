@@ -6,8 +6,10 @@ test.describe("2027 public prices and labels", () => {
     await expect(page.locator("#plan-private .price")).toHaveText("$175");
     await expect(page.locator("#plan-ttp")).toContainText("$500");
     await expect(page.locator("#plan-ttp")).toContainText("$650");
-    await expect(page.locator("#plan-ttp")).toContainText("save $25");
+    await expect(page.locator("#plan-ttp")).toContainText("Save $25");
     await expect(page.locator("#plan-ttp")).toContainText("save $50");
+    await expect(page.locator("#plan-academy")).toContainText("$2,500");
+    await expect(page.locator("#plan-academy")).toContainText("$3,250");
     await expect(page.getByText("Elite & Academy grads: $125")).toBeVisible();
     await expect(page.getByText("Online foundations are $100 per session. In person is $150")).toBeVisible();
     await expect(page.getByText("$150", { exact: true })).toHaveCount(0);

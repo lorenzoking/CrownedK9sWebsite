@@ -16,7 +16,7 @@
     bronzeStandardDaily: 95,
     goldDaily: 180,
     goldTwoWeek: 2500,
-    goldThreeWeek: 3000,
+    goldThreeWeek: 3250,
     goldExtendedWeekly: 1000,
     universityAccessMonthly: 10,
     universityEliteMonthly: 160,

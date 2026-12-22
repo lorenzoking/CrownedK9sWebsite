@@ -50,7 +50,7 @@ test.describe("academy stay estimator", () => {
 
     await estimate(page, "Gold — Daily, package, or extended stay", "2027-03-01", "2027-03-21");
     await expect(page.locator("#stay-estimator-days")).toHaveText("21 calendar days");
-    await expect(page.locator("#stay-estimator-total")).toHaveText("$3,000");
+    await expect(page.locator("#stay-estimator-total")).toHaveText("$3,250");
 
     await estimate(page, "Gold — Daily, package, or extended stay", "2027-03-01", "2027-03-28");
     await expect(page.locator("#stay-estimator-days")).toHaveText("28 calendar days");
