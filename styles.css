@@ -2603,3 +2603,89 @@ section:has(> .container > .filmstrip-wrap) > .container > .hero-actions {
   .product-tile img { transition: none; }
   .product-tile:hover img { transform: none; }
 }
+
+.intention-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.intention-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  min-height: 100%;
+}
+.intention-card:hover { border-color: var(--gold); }
+.intention-card .caption { margin: 0; }
+.intention-card h3 { margin: 0; font-size: 1.15rem; }
+.intention-card p { margin: 0; color: var(--muted); line-height: 1.5; }
+.academy-compare-note,
+.academy-availability-note {
+  max-width: 760px;
+  margin: 0 auto 1.5rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.6;
+}
+.academy-featured-gold {
+  margin: 2rem auto 0;
+  max-width: 760px;
+  padding: 1.4rem 1.5rem;
+  border: 1px solid rgba(196, 165, 116, 0.4);
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+.academy-featured-gold h3 { margin: 0 0 0.4rem; }
+.academy-ideal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.academy-ideal-grid article {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+}
+.academy-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.academy-faq details {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.academy-faq summary { cursor: pointer; font-weight: 600; }
+.academy-faq p { margin: 0.5rem 0 0.25rem; color: var(--muted); }
+.program-result-consult {
+  margin: 0.85rem 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.finder-answer-summary {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+.finder-answer-summary ul { margin: 0.4rem 0 0.75rem; padding-left: 1.1rem; }
+@media (max-width: 760px) {
+  .intention-grid,
+  .academy-ideal-grid,
+  .academy-video-grid { grid-template-columns: 1fr; }
+}
