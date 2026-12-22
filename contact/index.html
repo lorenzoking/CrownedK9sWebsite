@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Contact Us – Crowned K9s</title>
-  <meta name="description" content="Get in touch with Crowned K9s. Schedule a consultation for dog training, Crowned K9s Academy board &amp; train, or our Premium Puppy Placement program in Raleigh-Durham, NC.">
+  <meta name="description" content="Get in touch with Crowned K9s. Schedule a consultation for dog training, Crowned K9s Academy, or Premium Puppy Placement in Raleigh-Durham, NC.">
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../pictures/Logos/Crowned Icons-02.png">
@@ -14,13 +14,13 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://crownedk9s.com/contact">
   <meta property="og:title" content="Contact Us – Crowned K9s">
-  <meta property="og:description" content="Get in touch with Crowned K9s. Schedule a consultation for dog training or Crowned K9s Academy board &amp; train.">
+  <meta property="og:description" content="Get in touch with Crowned K9s. Schedule a consultation for dog training or Crowned K9s Academy.">
   <meta property="og:image" content="https://crownedk9s.com/pictures/Logos/whitebadgetransCK9s.png">
   
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact Us – Crowned K9s">
-  <meta name="twitter:description" content="Get in touch with Crowned K9s. Schedule a consultation for dog training or Crowned K9s Academy board &amp; train.">
+  <meta name="twitter:description" content="Get in touch with Crowned K9s. Schedule a consultation for dog training or Crowned K9s Academy.">
   <meta name="twitter:image" content="https://crownedk9s.com/pictures/Logos/whitebadgetransCK9s.png">
   
   <link rel="stylesheet" href="../styles.css" />
@@ -65,6 +65,7 @@
           <div class="contact-panel" id="message">
             <h2>Send a message</h2>
             <p class="section-subtext">Tell us about your dog and goals. We'll reach out quickly.</p>
+            <p class="section-subtext" id="finder-prefill-note" hidden>Your program-finder answers are included below so we can review them with you. You can edit the message before sending.</p>
             <form class="contact-form" action="https://formsubmit.co/lorenzo@crownedk9s.com" method="POST">
               <input type="hidden" name="_subject" value="New Contact Form Submission – Crowned K9s" />
               <input type="hidden" name="_captcha" value="true" />
@@ -154,6 +155,26 @@
     <a href="tel:9198162426">Text</a>
     <a href="/contact#message" class="mobile-bottom-bar__cta">Schedule</a>
   </div>
+<script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("from") !== "finder") return;
+      var stored = null;
+      try { stored = JSON.parse(sessionStorage.getItem("ck9sFinderAnswers") || "null"); } catch (error) { stored = null; }
+      if (!stored || !Array.isArray(stored.answers)) return;
+      var message = document.getElementById("messageField");
+      var subject = document.getElementById("subject");
+      var note = document.getElementById("finder-prefill-note");
+      if (!message) return;
+      var lines = ["Program finder answers:", "Suggested next step: " + (stored.recommendation || "")];
+      stored.answers.forEach(function (item) {
+        lines.push(item.question + " " + item.answer);
+      });
+      if (!message.value) message.value = lines.join("\n");
+      if (subject && !subject.value) subject.value = "Program finder inquiry";
+      if (note) note.hidden = false;
+    })();
+  </script>
 <script src="../scripts/enlarge.js" defer></script>
 </body>
 </html>

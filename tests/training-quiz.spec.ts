@@ -4,129 +4,106 @@ async function answerQuestion(page, answer: string) {
   await page.getByRole("button", { name: answer, exact: true }).click();
 }
 
-async function answerMainIssues(page, issues: string[]) {
-  for (const issue of issues) {
-    await page.getByRole("button", { name: issue, exact: true }).click();
-  }
-
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-}
-
 test.describe("training program finder", () => {
   test("training page CTA opens the dedicated quiz page", async ({ page }) => {
     await page.goto("/training");
 
-    await expect(
-      page.getByRole("heading", { name: "Not sure which training program you need?" })
-    ).toBeVisible();
-
-    await page.getByRole("link", { name: "Find My Dog's Program" }).click();
+    await page.getByRole("link", { name: "Not sure? Take the 5-question match" }).click();
 
     await expect(page).toHaveURL(/\/find-my-dogs-program\/?$/);
     await expect(
-      page.getByRole("heading", { name: "Not sure which training program you need?" })
+      page.getByRole("heading", { name: "Not sure which Crowned K9s path you need?" })
     ).toBeVisible();
     await expect(page.locator("[data-quiz-progress-label]")).toHaveText("Question 1 of 5");
+    await expect(page.getByText("Find My Puppy")).toBeVisible();
+    await expect(page.getByText("never appear")).toHaveCount(0);
   });
 
-  test("puppy answers recommend the puppy package", async ({ page }) => {
+  test("trusted care answers recommend Academy Bronze", async ({ page }) => {
     await page.goto("/find-my-dogs-program");
     const quizSection = page.locator("#find-my-dogs-program");
 
-    await answerQuestion(page, "Puppy (under 6 months)");
-    await answerMainIssues(page, ["Puppy issues (biting, potty, crate, chewing)"]);
-    await answerQuestion(
-      page,
-      "I can commit to daily practice and want to be very involved in the process."
-    );
-    await answerQuestion(page, "Busy family or kids in the home");
-    await answerQuestion(page, "It's more of an annoyance than an emergency");
+    await answerQuestion(page, "I need trusted care for my existing dog.");
+    await answerQuestion(page, "Maintain existing manners and structure.");
+    await answerQuestion(page, "Finding someone I trust.");
+    await answerQuestion(page, "$500–$1,499.");
+    await answerQuestion(page, "Within 30 days.");
 
-    await expect(quizSection.getByText("Recommended Program:")).toBeVisible();
-    await expect(
-      quizSection.getByRole("heading", { name: "3-4 Session Puppy Training Package" }).first()
-    ).toBeVisible();
-    await expect(
-      quizSection.getByText("Transformation Training Package could also be a fit.")
-    ).toBeVisible();
+    await expect(quizSection.getByRole("heading", { name: "Crowned K9s Academy Bronze" })).toBeVisible();
+    await expect(quizSection.getByRole("link", { name: "Check Bronze Availability" })).toBeVisible();
+    await expect(quizSection.getByRole("link", { name: "See Program Details" })).toHaveAttribute("href", "/boarding#bronze");
   });
 
-  test("urgent aggression with trainer-heavy support recommends academy", async ({ page }) => {
+  test("professional training with limited time recommends Academy Gold", async ({ page }) => {
     await page.goto("/find-my-dogs-program");
     const quizSection = page.locator("#find-my-dogs-program");
 
-    await answerQuestion(page, "Adult (18+ months)");
-    await answerMainIssues(page, [
-      "Pulling on leash / not listening",
-      "Aggression or safety concerns"
-    ]);
-    await answerQuestion(
-      page,
-      "I can practice a few times a week, but I'd like a trainer to do the heavy lifting and show me how to maintain it."
-    );
-    await answerQuestion(page, "Apartment or close neighbors");
-    await answerQuestion(
-      page,
-      "It feels urgent and we're worried about safety or big problems later"
-    );
+    await answerQuestion(page, "My dog needs professional training.");
+    await answerQuestion(page, "Improve obedience or behavior.");
+    await answerQuestion(page, "Limited time to train.");
+    await answerQuestion(page, "$1,500–$3,999.");
+    await answerQuestion(page, "As soon as possible.");
 
-    await expect(
-      quizSection.getByRole("heading", { name: "Crowned K9s Academy Board & Train" })
-    ).toBeVisible();
-    await expect(
-      quizSection.getByText("Transformation Training Package could also be a fit.")
-    ).toBeVisible();
+    await expect(quizSection.getByRole("heading", { name: "Crowned K9s Academy Gold" })).toBeVisible();
+    await expect(quizSection.getByRole("link", { name: "Schedule a Gold Consultation" })).toBeVisible();
   });
 
-  test("low urgency, high involvement answers keep single session secondary only", async ({
-    page
-  }) => {
+  test("owner-led learning recommends Transformation Training", async ({ page }) => {
     await page.goto("/find-my-dogs-program");
     const quizSection = page.locator("#find-my-dogs-program");
 
-    await answerQuestion(page, "Adolescent (6-18 months)");
-    await answerMainIssues(page, ["Pulling on leash / not listening"]);
-    await answerQuestion(
-      page,
-      "I can commit to daily practice and want to be very involved in the process."
-    );
-    await answerQuestion(page, "House with a yard");
-    await answerQuestion(page, "It's more of an annoyance than an emergency");
+    await answerQuestion(page, "I want to learn how to train my dog.");
+    await answerQuestion(page, "Develop my own training skills.");
+    await answerQuestion(page, "Not knowing how to train effectively.");
+    await answerQuestion(page, "$500–$1,499.");
+    await answerQuestion(page, "Within three months.");
 
-    await expect(
-      quizSection.getByRole("heading", { name: "Transformation Training Package" }).first()
-    ).toBeVisible();
-    await expect(
-      quizSection.getByText(
-        "If you feel confident with training and just want expert eyes and a live demonstration for this one specific issue, a"
-      )
-    ).toBeVisible();
-    await expect(
-      quizSection.getByRole("link", { name: "Single Private Session" })
-    ).toBeVisible();
+    await expect(quizSection.getByRole("heading", { name: "Transformation Training" })).toBeVisible();
+    await expect(quizSection.getByRole("link", { name: "See Program Details" })).toHaveAttribute("href", "/training#plan-ttp");
   });
 
-  test("multiple non-safety issues still recommend transformation when structure is needed", async ({
-    page
-  }) => {
+  test("under $500 learning path recommends Individual Private Training", async ({ page }) => {
     await page.goto("/find-my-dogs-program");
     const quizSection = page.locator("#find-my-dogs-program");
 
-    await answerQuestion(page, "Adult (18+ months)");
-    await answerMainIssues(page, [
-      "Pulling on leash / not listening",
-      "Barking or reactivity around people/dogs"
-    ]);
-    await answerQuestion(
-      page,
-      "I can commit to daily practice and want to be very involved in the process."
-    );
-    await answerQuestion(page, "Multi-dog household");
-    await answerQuestion(page, "It's getting stressful and we need real change");
+    await answerQuestion(page, "I want to learn how to train my dog.");
+    await answerQuestion(page, "Develop my own training skills.");
+    await answerQuestion(page, "Not knowing how to train effectively.");
+    await answerQuestion(page, "Under $500.");
+    await answerQuestion(page, "I'm planning ahead.");
 
+    await expect(quizSection.getByRole("heading", { name: "Individual Private Training" })).toBeVisible();
+    await expect(quizSection.getByRole("link", { name: "See Program Details" })).toHaveAttribute("href", "/training#plan-private");
+  });
+
+  test("future puppy answers recommend Find My Puppy", async ({ page }) => {
+    await page.goto("/find-my-dogs-program");
+    const quizSection = page.locator("#find-my-dogs-program");
+
+    await answerQuestion(page, "I'm looking for a future puppy.");
+    await answerQuestion(page, "Bring home a professionally selected and trained puppy.");
+    await answerQuestion(page, "Finding the right puppy or breeder.");
+    await answerQuestion(page, "$4,000 or more.");
+    await answerQuestion(page, "I'm planning ahead.");
+
+    await expect(quizSection.getByRole("heading", { name: "Find My Puppy" })).toBeVisible();
+    await expect(quizSection.getByRole("link", { name: "Apply for Find My Puppy" })).toBeVisible();
+  });
+
+  test("behavioral concerns route to consultation before a definitive recommendation", async ({ page }) => {
+    await page.goto("/find-my-dogs-program");
+    const quizSection = page.locator("#find-my-dogs-program");
+
+    await answerQuestion(page, "My dog needs professional training.");
+    await answerQuestion(page, "Improve obedience or behavior.");
+    await answerQuestion(page, "Addressing a specific behavioral concern.");
+    await answerQuestion(page, "$1,500–$3,999.");
+    await answerQuestion(page, "As soon as possible.");
+
+    await expect(quizSection.getByText("Start with a consultation:")).toBeVisible();
+    await expect(quizSection.getByRole("heading", { name: "Professional consultation" })).toBeVisible();
     await expect(
-      quizSection.getByRole("heading", { name: "Transformation Training Package" }).first()
+      quizSection.getByText("A specific behavioral concern needs a professional conversation before a definitive recommendation or booking.")
     ).toBeVisible();
-    await expect(quizSection.getByText("Recommended Program:")).toBeVisible();
   });
 });
